@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="gl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Vila do Corpus Prebenxamín B</title>
+
+<style>
+
+/* ---------- GENERALES ---------- */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:Arial, Helvetica, sans-serif;
+    background:linear-gradient(to bottom,#f4f6f9,#e8eefc);
+    color:#222;
+}
+
+/* ---------- CABECERA ---------- */
+
+header{
+    background:#0057d8;
+    color:#ffd700;
+    padding:15px 25px;
+    display:flex;
+    align-items:center;
+    gap:15px;
+    box-shadow:0 3px 10px rgba(0,0,0,0.15);
+}
+
+.logo{
+    width:70px;
+    height:70px;
+    object-fit:contain;
+    border-radius:50%;
+    background:white;
+}
+
+header h1{
+    font-size:1.8rem;
+}
+
+/* ---------- CONTENEDOR ---------- */
+
+.container{
+    width:95%;
+    max-width:1200px;
+    margin:20px auto;
+}
+
+/* ---------- FOTO EQUIPO ---------- */
+
+.team-photo{
+    background:white;
+    border-radius:15px;
+    overflow:hidden;
+    border-top:5px solid #0057d8;
+    box-shadow:0 3px 10px rgba(0,0,0,0.1);
+}
+
+.team-photo img{
+    width:100%;
+    display:block;
+}
+
+/* ---------- SIGUIENTE PARTIDO ---------- */
+
+.match-card{
+    margin-top:20px;
+    background:white;
+    border-radius:15px;
+    padding:25px;
+    text-align:center;
+    box-shadow:0 3px 10px rgba(0,0,0,0.1);
+    border-top:5px solid #0057d8;
+}
+
+.match-card h2{
+    color:#0057d8;
+    margin-bottom:15px;
+}
+
+.vs{
+    font-size:1.6rem;
+    font-weight:bold;
+    margin-bottom:10px;
+}
+
+.match-date{
+    color:#666;
+    font-size:1rem;
+}
+
+/* ---------- MENU ---------- */
+
+.menu{
+    margin-top:25px;
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(160px,1fr));
+    gap:15px;
+}
+
+.menu button{
+    padding:18px;
+    border:none;
+    border-radius:12px;
+    background:#0057d8;
+    color:#ffd700;
+    font-weight:bold;
+    font-size:1rem;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.menu button:hover{
+    background:#003d99;
+    color:#ffea00;
+    transform:translateY(-3px);
+}
+
+/* ---------- SECCIONES ---------- */
+
+.section{
+    display:none;
+    margin-top:25px;
+    background:white;
+    padding:25px;
+    border-radius:15px;
+    box-shadow:0 3px 10px rgba(0,0,0,0.1);
+    border-top:5px solid #0057d8;
+}
+
+.section.active{
+    display:block;
+}
+
+.section h2{
+    color:#0057d8;
+    margin-bottom:20px;
+}
+
+/* ---------- PLANTILLA ---------- */
+
+.players{
+    display:grid;
+    grid-template-columns:repeat(auto-fill,minmax(180px,1fr));
+    gap:20px;
+}
+
+.player-card{
+    background:#f7f9ff;
+    border:2px solid #0057d8;
+    border-radius:12px;
+    padding:15px;
+    text-align:center;
+}
+
+.player-card img{
+    width:100px;
+    height:100px;
+    border-radius:50%;
+    object-fit:cover;
+    margin-bottom:10px;
+}
+
+.player-card h3{
+    color:#0057d8;
+    margin-bottom:5px;
+}
+
+/* ---------- TABLAS ---------- */
+
+table{
+    width:100%;
+    border-collapse:collapse;
+}
+
+th{
+    background:#0057d8;
+    color:#ffd700;
+    padding:12px;
+}
+
+td{
+    padding:12px;
+    border-bottom:1px solid #ddd;
+}
+
+tr:hover{
+    background:#f0f4ff;
+}
+
+/* ---------- FOOTER ---------- */
+
+footer{
+    margin-top:40px;
+    background:#0057d8;
+    color:#ffd700;
+    text-align:center;
+    padding:20px;
+    font-weight:bold;
+}
+
+/* ---------- MOVIL ---------- */
+
+@media(max-width:768px){
+
+    header{
+        flex-direction:column;
+        text-align:center;
+    }
+
+    header h1{
+        font-size:1.4rem;
+    }
+
+    .vs{
+        font-size:1.2rem;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+
+<img src="imagenes/logo.jpg" alt="Logo" class="logo">
+
+<h1>Vila do Corpus Prebenxamín B</h1>
+
+</header>
+
+<div class="container">
+
+<div class="team-photo">
+<img src="imagenes/equipo.jpg" alt="Foto del equipo">
+</div>
+
+<div class="match-card">
+<h2>Seguinte Partido</h2>
+
+<div class="vs">
+Vila do Corpus B vs Atlético Arnoia
+</div>
+
+<div class="match-date">
+Sábado 12 de decembro · 11:00 h
+</div>
+
+</div>
+
+<div class="menu">
+
+<button onclick="showSection('plantilla')">
+Plantilla
+</button>
+
+<button onclick="showSection('calendario')">
+Calendario
+</button>
+
+<button onclick="showSection('resultados')">
+Resultados
+</button>
+
+<button onclick="showSection('clasificacion')">
+Clasificación
+</button>
+
+<button onclick="showSection('entrenos')">
+Entrenos
+</button>
+
+</div>
+
+<!-- PLANTILLA -->
+
+<section id="plantilla" class="section">
+
+<h2>Plantilla</h2>
+
+<div class="players">
+
+<div class="player-card">
+<img src="imagenes/jugador01.jpg" alt="">
+<h3>Alex R.</h3>
+<p>Portero</p>
+</div>
+
+<div class="player-card">
+<img src="imagenes/jugador02.jpg" alt="">
+<h3>C. Mateo G.</h3>
+<p>Portero</p>
+</div>
+
+<div class="player-card">
+<img src="imagenes/jugador03.jpg" alt="">
+<h3>Xián M.</h3>
+<p>Defensa</p>
+</div>
+
+<div class="player-card">
+<img src="imagenes/jugador04.jpg" alt="">
+<h3>Bruno D.</h3>
+<p>Defensa</p>
+</div>
+
+<div class="player-card">
+<img src="imagenes/jugador05.jpg" alt="">
+<h3>Andi D.S.</h3>
+<p>Defensa</p>
+</div>
+
+<div class="player-card">
+<img src="imagenes/jugador06.jpg" alt="">
+<h3>Asier C.</h3>
+<p>Mediocentro</p>
+</div>
+
+<div class="player-card">
+<img src="imagenes/jugador07.jpg" alt="">
+<h3>Alex G.</h3>
+<p>Mediocentro</p>
+</div>
+
+<div class="player-card">
+<img src="imagenes/jugador08.jpg" alt="">
+<h3>Mario</h3>
+<p>Mediocentro</p>
+</div>
+
+<div class="player-card">
+<img src="imagenes/jugador06.jpg" alt="">
+<h3>Iago P.</h3>
+<p>Banda</p>
+</div>
+
+<div class="player-card">
+<img src="imagenes/jugador06.jpg" alt="">
+<h3>Matteo P.</h3>
+<p>Banda</p>
+</div>
+
+<div class="player-card">
+<img src="imagenes/jugador06.jpg" alt="">
+<h3>Rodrigo V.</h3>
+<p>Banda</p>
+</div>
+
+<div class="player-card">
+<img src="imagenes/jugador06.jpg" alt="">
+<h3>Dylan A. M.</h3>
+<p>Banda</p>
+</div>
+
+<div class="player-card">
+<img src="imagenes/jugador06.jpg" alt="">
+<h3>Xavi P.</h3>
+<p>Delantero</p>
+</div>
+
+<div class="player-card">
+<img src="imagenes/jugador06.jpg" alt="">
+<h3>Ithan</h3>
+<p>Delantero</p>
+</div>
+
+</div>
+
+</section>
+
+<!-- CALENDARIO -->
+
+<section id="calendario" class="section">
+
+<h2>Calendario</h2>
+
+<ul>
+<li>13/12/2026 - C.D. Valladares B vs Vila do Corpus B</li>
+<li>20/12/2026 - Vila do Corpus B vs C.P. Alertanavia B</li>
+<li>10/01/2027 - Caldelas C.D. vs Vila do Corpus B</li>
+<li>17/01/2027 - Vila do Corpus B vs San Roque Casa Blanca</li>
+<li>24/01/2027 - Cristo Victoria B vs Vila do Corpus B</li>
+<li>31/01/2027 - Vila do Corpus B vs Tomiño B</li>
+<li>14/02/2027 - Santiaguiño de Guizan B vs Vila do Corpus B</li>
+<li>21/02/2027 - Vila do Corpus B vs Santa Mariña C</li>
+<li>28/02/2027 - Chapela C.F. vs Vila do Corpus B</li>
+<li>07/03/2027 - Vila do Corpus B vs Celta 360 C</li>
+<li>14/03/2027 - Rápido de Bouzas C vs Vila do Corpus B</li>
+<li>21/03/2027 - Vila do Corpus B vs Racing Vilariño</li>
+<li>04/04/2027 - Rapido Pereiro B vs Vila do Corpus B</li>
+<li>11/04/2027 - Descanso</li>
+<li>18/04/2027 - Vila do Corpus B vs A.D. Lavadores</li>
+</ul>
+
+</section>
+
+<!-- RESULTADOS -->
+
+<section id="resultados" class="section">
+
+<h2>Resultados</h2>
+
+<ul>
+<li>1ª VUELTA</li>
+<li>Vila do Corpus B 3 - 0 Porriño Industrial B</li>
+<li>Tomiño FC 1 - 1 Vila do Corpus B</li>
+<li>Vila do Corpus B 0 - 2 Ribera</li>
+<li>Gondomar F.B. 2 - 1 Vila do Corpus B</li>
+<li>Vila do Corpus B 1 - 1 Caldelas</li>
+<li>Racing Vilariño 2 - 1 Vila do Corpus B</li>
+<li>Vila do Corpus B 0 - 3 Sporting Guardes</li>
+<li>Nigran B 3 - 0 Vila do Corpus B</li>
+<li>Vila do Corpus B 0 - 4 A.D. Tomiño A</li>
+<li>Salvaterra B 0 - 4 Vila do Corpus B</li>
+<li>2ª VUELTA</li>
+</ul>
+
+</section>
+
+<!-- CLASIFICACION -->
+
+<section id="clasificacion" class="section">
+
+<h2>Clasificación</h2>
+
+<table>
+
+<tr>
+<th>Pos</th>
+<th>Equipo</th>
+<th>Pts</th>
+</tr>
+
+<tr>
+<td>1</td>
+<td>A.D. LAVADORES</td>
+<td>0</td>
+</tr>
+
+<tr>
+<td>2</td>
+<td>A.D. TOMIÑO B</td>
+<td>0</td>
+</tr>
+
+<tr>
+<td>3</td>
+<td>VILA DO CORPUS B</td>
+<td>0</td>
+</tr>
+
+<tr>
+<td>4</td>
+<td>C.D. VALLADARES B</td>
+<td>0</td>
+</tr>
+
+<tr>
+<td>5</td>
+<td>C.P. ALERTANAVIA B</td>
+<td>0</td>
+</tr>
+
+<tr>
+<td>6</td>
+<td>CALDELAS</td>
+<td>0</td>
+</tr>
+
+<tr>
+<td>7</td>
+<td>CELTA 360 C</td>
+<td>0</td>
+</tr>
+
+<tr>
+<td>8</td>
+<td>CHAPELA C.F.</td>
+<td>0</td>
+</tr>
+
+<tr>
+<td>9</td>
+<td>CLUB RAPIDO DE BOUZAS C</td>
+<td>0</td>
+</tr>
+
+<tr>
+<td>10</td>
+<td>CRISTO VICTORIA B</td>
+<td>0</td>
+</tr>
+
+<tr>
+<td>11</td>
+<td>RACING VILARIÑO/td>
+<td>0</td>
+</tr>
+
+<tr>
+<td>12</td>
+<td>RAPIDO PEREIRO B</td>
+<td>0</td>
+</tr>
+
+<tr>
+<td>13</td>
+<td>SAN ROQUE CASABLANCA</td>
+<td>0</td>
+</tr>
+
+<tr>
+<td>14</td>
+<td>SANTIAGUIÑO GUIZAN B</td>
+<td>0</td>
+</tr>
+
+<tr>
+<td>15</td>
+<td>SANTA MARIÑA C</td>
+<td>0</td>
+</tr>
+
+</table>
+
+</section>
+
+<!-- ENTRENOS -->
+
+<section id="entrenos" class="section">
+
+<h2>Entrenos</h2>
+
+<ul>
+<li>Martes · 18:00 - 19:30</li>
+<li>Xoves · 18:00 - 19:30</li>
+</ul>
+
+</section>
+
+</div>
+
+<footer>
+Vila do Corpus Prebenxamín B · Tempada 2026/27
+</footer>
+
+<script>
+
+function showSection(sectionId){
+
+const sections =
+document.querySelectorAll('.section');
+
+sections.forEach(section=>{
+section.classList.remove('active');
+});
+
+document
+.getElementById(sectionId)
+.classList.add('active');
+
+window.scrollTo({
+top:document.getElementById(sectionId).offsetTop-15,
+behavior:'smooth'
+});
+
+}
+
+</script>
+
+</body>
+</html>
